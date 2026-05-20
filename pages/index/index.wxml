@@ -1,0 +1,62 @@
+<view class="container">
+  <view class="header">
+    <text class="title">图片处理工具</text>
+    <text class="subtitle">轻松编辑您的图片</text>
+  </view>
+
+  <view class="user-section" wx:if="{{userInfo}}">
+    <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+    <view class="user-info">
+      <text class="user-name">{{userInfo.nickName}}</text>
+      <text class="user-desc">已登录</text>
+    </view>
+    <view class="logout-btn" bindtap="onLogout">退出</view>
+  </view>
+  <view class="user-section" wx:else>
+    <button class="avatar-choose-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image wx:if="{{tempAvatarUrl}}" class="chosen-avatar" src="{{tempAvatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar-placeholder">👤</view>
+    </button>
+    <view class="user-info">
+      <text class="user-name">{{tempNickName || '未登录'}}</text>
+      <text class="user-desc">{{tempAvatarUrl && tempNickName ? '点击确认登录' : '登录后可保存作品'}}</text>
+    </view>
+    <view wx:if="{{tempAvatarUrl && tempNickName}}" class="login-btn" bindtap="onConfirmLogin">确认登录</view>
+    <view wx:elif="{{tempAvatarUrl}}" class="login-btn">
+      <input class="nickname-input-inner" type="nickname" placeholder="获取昵称" bindchange="onNicknameChange" />
+    </view>
+    <view wx:else class="login-btn" style="background-color:#999">获取昵称</view>
+  </view>
+
+  <view class="main-content">
+    <view class="upload-area" bindtap="chooseImage">
+      <view class="upload-icon">
+        <text class="icon">📷</text>
+      </view>
+      <text class="upload-text">点击上传图片</text>
+    </view>
+
+    <view class="features">
+      <view class="feature-item">
+        <text class="feature-icon">✨</text>
+        <text class="feature-name">滤镜效果</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">✂️</text>
+        <text class="feature-name">裁剪调整</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">🎨</text>
+        <text class="feature-name">涂鸦绘画</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">🧹</text>
+        <text class="feature-name">消除水印</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">💾</text>
+        <text class="feature-name">保存分享</text>
+      </view>
+    </view>
+  </view>
+</view>

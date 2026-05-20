@@ -1,0 +1,270 @@
+.container {
+  min-height: 100vh;
+  background-color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20rpx;
+}
+
+.text-actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12rpx;
+}
+
+.text-confirm-btn {
+  padding: 12rpx 48rpx;
+  background-color: #667eea;
+  color: #ffffff;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+}
+
+.text-confirm-btn:active {
+  opacity: 0.8;
+}
+
+.edit-canvas {
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.3);
+}
+
+.toolbar {
+  background-color: #2a2a2a;
+  padding: 20rpx 0;
+}
+
+.tool-group {
+  display: flex;
+  justify-content: space-around;
+}
+
+.tool-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.tool-item.active {
+  background-color: #667eea;
+}
+
+.tool-icon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+.tool-name {
+  font-size: 22rpx;
+  color: #ffffff;
+}
+
+.panel {
+  background-color: #2a2a2a;
+  padding: 20rpx 32rpx;
+  border-top: 2rpx solid #3a3a3a;
+}
+
+.panel-label {
+  font-size: 24rpx;
+  color: #cccccc;
+  white-space: nowrap;
+  margin-right: 20rpx;
+}
+
+.tips-text {
+  font-size: 22rpx;
+  color: #888888;
+}
+
+.filter-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.filter-list {
+  display: flex;
+  padding: 10rpx 0;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 30rpx;
+  flex-shrink: 0;
+}
+
+.filter-item.active .filter-label {
+  color: #667eea;
+}
+
+.filter-item.active .filter-preview {
+  border-color: #667eea;
+}
+
+.filter-preview {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 16rpx;
+  border: 4rpx solid #555555;
+  margin-bottom: 8rpx;
+}
+
+.none-preview { background: linear-gradient(135deg, #e8e8e8, #c0c0c0); }
+.grayscale-preview { background: linear-gradient(135deg, #888888, #333333); }
+.sepia-preview { background: linear-gradient(135deg, #d2b48c, #8b7355); }
+.warm-preview { background: linear-gradient(135deg, #ff9966, #ff6633); }
+.cool-preview { background: linear-gradient(135deg, #66ccff, #3366ff); }
+.contrast-preview { background: linear-gradient(135deg, #ffffff, #000000); }
+
+.filter-label {
+  font-size: 22rpx;
+  color: #aaaaaa;
+}
+
+.crop-ratios {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 16rpx;
+}
+
+.ratio-item {
+  padding: 12rpx 28rpx;
+  background-color: #3a3a3a;
+  color: #cccccc;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+}
+
+.ratio-item.active {
+  background-color: #667eea;
+  color: #ffffff;
+}
+
+.crop-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.crop-btn {
+  padding: 16rpx 60rpx;
+  background-color: #667eea;
+  color: #ffffff;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+}
+
+.crop-btn:active {
+  opacity: 0.8;
+}
+
+.draw-row,
+.text-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.color-list {
+  display: flex;
+  gap: 16rpx;
+}
+
+.color-dot {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 4rpx solid transparent;
+}
+
+.color-dot.active {
+  border-color: #667eea;
+  box-shadow: 0 0 0 4rpx rgba(102, 126, 234, 0.3);
+}
+
+.draw-slider {
+  flex: 1;
+}
+
+.text-input {
+  flex: 1;
+  height: 64rpx;
+  background-color: #3a3a3a;
+  color: #ffffff;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+}
+
+.text-tips {
+  text-align: center;
+  margin-top: 8rpx;
+}
+
+.eraser-panel-row {
+  display: flex;
+  align-items: center;
+}
+
+.eraser-slider {
+  flex: 1;
+}
+
+.eraser-panel-tips {
+  text-align: center;
+  margin-top: 12rpx;
+}
+
+.bottom-bar {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 40rpx;
+  background-color: #2a2a2a;
+  border-top: 2rpx solid #3a3a3a;
+}
+
+.action-btn {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  margin: 0 8rpx;
+}
+
+.action-btn.secondary {
+  background-color: #4a4a4a;
+  color: #ffffff;
+}
+
+.action-btn.secondary.disabled {
+  background-color: #333333;
+  color: #666666;
+}
+
+.action-btn.primary {
+  background-color: #667eea;
+  color: #ffffff;
+}
+
+.action-btn.share-btn {
+  background-color: #07c160;
+  color: #ffffff;
+}
+
+.action-btn:active {
+  opacity: 0.8;
+}

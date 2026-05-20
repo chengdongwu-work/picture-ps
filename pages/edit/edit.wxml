@@ -1,0 +1,153 @@
+<view class="container">
+  <view class="canvas-area">
+    <canvas
+      type="2d"
+      id="editCanvas"
+      class="edit-canvas"
+      style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+    ></canvas>
+  </view>
+
+  <view class="toolbar">
+    <view class="tool-group">
+      <view class="tool-item {{currentTool === 'filter' ? 'active' : ''}}" bindtap="setTool" data-tool="filter">
+        <text class="tool-icon">🎨</text>
+        <text class="tool-name">滤镜</text>
+      </view>
+      <view class="tool-item {{currentTool === 'crop' ? 'active' : ''}}" bindtap="setTool" data-tool="crop">
+        <text class="tool-icon">✂️</text>
+        <text class="tool-name">裁剪</text>
+      </view>
+      <view class="tool-item {{currentTool === 'draw' ? 'active' : ''}}" bindtap="setTool" data-tool="draw">
+        <text class="tool-icon">✏️</text>
+        <text class="tool-name">涂鸦</text>
+      </view>
+      <view class="tool-item {{currentTool === 'text' ? 'active' : ''}}" bindtap="setTool" data-tool="text">
+        <text class="tool-icon">📝</text>
+        <text class="tool-name">文字</text>
+      </view>
+      <view class="tool-item {{currentTool === 'eraser' ? 'active' : ''}}" bindtap="setTool" data-tool="eraser">
+        <text class="tool-icon">🧹</text>
+        <text class="tool-name">消水印</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel filter-panel" wx:if="{{currentTool === 'filter'}}">
+    <scroll-view scroll-x class="filter-scroll">
+      <view class="filter-list">
+        <view class="filter-item {{currentFilter === 'none' ? 'active' : ''}}" bindtap="applyFilter" data-filter="none">
+          <view class="filter-preview none-preview"></view>
+          <text class="filter-label">原图</text>
+        </view>
+        <view class="filter-item {{currentFilter === 'grayscale' ? 'active' : ''}}" bindtap="applyFilter" data-filter="grayscale">
+          <view class="filter-preview grayscale-preview"></view>
+          <text class="filter-label">黑白</text>
+        </view>
+        <view class="filter-item {{currentFilter === 'sepia' ? 'active' : ''}}" bindtap="applyFilter" data-filter="sepia">
+          <view class="filter-preview sepia-preview"></view>
+          <text class="filter-label">复古</text>
+        </view>
+        <view class="filter-item {{currentFilter === 'warm' ? 'active' : ''}}" bindtap="applyFilter" data-filter="warm">
+          <view class="filter-preview warm-preview"></view>
+          <text class="filter-label">暖色</text>
+        </view>
+        <view class="filter-item {{currentFilter === 'cool' ? 'active' : ''}}" bindtap="applyFilter" data-filter="cool">
+          <view class="filter-preview cool-preview"></view>
+          <text class="filter-label">冷色</text>
+        </view>
+        <view class="filter-item {{currentFilter === 'contrast' ? 'active' : ''}}" bindtap="applyFilter" data-filter="contrast">
+          <view class="filter-preview contrast-preview"></view>
+          <text class="filter-label">高对比</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="panel crop-panel" wx:if="{{currentTool === 'crop'}}">
+    <view class="crop-ratios">
+      <view class="ratio-item {{cropRatio === 'free' ? 'active' : ''}}" bindtap="setCropRatio" data-ratio="free">自由</view>
+      <view class="ratio-item {{cropRatio === '1:1' ? 'active' : ''}}" bindtap="setCropRatio" data-ratio="1:1">1:1</view>
+      <view class="ratio-item {{cropRatio === '4:3' ? 'active' : ''}}" bindtap="setCropRatio" data-ratio="4:3">4:3</view>
+      <view class="ratio-item {{cropRatio === '3:4' ? 'active' : ''}}" bindtap="setCropRatio" data-ratio="3:4">3:4</view>
+      <view class="ratio-item {{cropRatio === '16:9' ? 'active' : ''}}" bindtap="setCropRatio" data-ratio="16:9">16:9</view>
+    </view>
+    <view class="crop-actions">
+      <view class="crop-btn" bindtap="confirmCrop">确认裁剪</view>
+    </view>
+  </view>
+
+  <view class="panel draw-panel" wx:if="{{currentTool === 'draw'}}">
+    <view class="draw-row">
+      <text class="panel-label">颜色</text>
+      <view class="color-list">
+        <view class="color-dot {{drawColor === '#ffffff' ? 'active' : ''}}" style="background:#ffffff" bindtap="setDrawColor" data-color="#ffffff"></view>
+        <view class="color-dot {{drawColor === '#ff4444' ? 'active' : ''}}" style="background:#ff4444" bindtap="setDrawColor" data-color="#ff4444"></view>
+        <view class="color-dot {{drawColor === '#ffaa00' ? 'active' : ''}}" style="background:#ffaa00" bindtap="setDrawColor" data-color="#ffaa00"></view>
+        <view class="color-dot {{drawColor === '#44cc44' ? 'active' : ''}}" style="background:#44cc44" bindtap="setDrawColor" data-color="#44cc44"></view>
+        <view class="color-dot {{drawColor === '#4488ff' ? 'active' : ''}}" style="background:#4488ff" bindtap="setDrawColor" data-color="#4488ff"></view>
+        <view class="color-dot {{drawColor === '#aa44ff' ? 'active' : ''}}" style="background:#aa44ff" bindtap="setDrawColor" data-color="#aa44ff"></view>
+        <view class="color-dot {{drawColor === '#000000' ? 'active' : ''}}" style="background:#000000" bindtap="setDrawColor" data-color="#000000"></view>
+      </view>
+    </view>
+    <view class="draw-row">
+      <text class="panel-label">粗细</text>
+      <slider class="draw-slider" min="1" max="20" value="{{drawSize}}" activeColor="#667eea" block-size="20" bindchange="setDrawSize" />
+    </view>
+  </view>
+
+  <view class="panel text-panel" wx:if="{{currentTool === 'text'}}">
+    <view class="text-row">
+      <input class="text-input" placeholder="输入文字" value="{{textInput}}" bindinput="onTextInput" />
+    </view>
+    <view class="text-row">
+      <text class="panel-label">颜色</text>
+      <view class="color-list">
+        <view class="color-dot {{textColor === '#ffffff' ? 'active' : ''}}" style="background:#ffffff" bindtap="setTextColor" data-color="#ffffff"></view>
+        <view class="color-dot {{textColor === '#ff4444' ? 'active' : ''}}" style="background:#ff4444" bindtap="setTextColor" data-color="#ff4444"></view>
+        <view class="color-dot {{textColor === '#ffaa00' ? 'active' : ''}}" style="background:#ffaa00" bindtap="setTextColor" data-color="#ffaa00"></view>
+        <view class="color-dot {{textColor === '#44cc44' ? 'active' : ''}}" style="background:#44cc44" bindtap="setTextColor" data-color="#44cc44"></view>
+        <view class="color-dot {{textColor === '#4488ff' ? 'active' : ''}}" style="background:#4488ff" bindtap="setTextColor" data-color="#4488ff"></view>
+        <view class="color-dot {{textColor === '#000000' ? 'active' : ''}}" style="background:#000000" bindtap="setTextColor" data-color="#000000"></view>
+      </view>
+    </view>
+    <view class="text-row">
+      <text class="panel-label">大小</text>
+      <slider class="draw-slider" min="12" max="72" value="{{textSize}}" activeColor="#667eea" block-size="20" bindchange="setTextSize" />
+    </view>
+    <view class="text-actions" wx:if="{{activeText}}">
+      <view class="text-confirm-btn" bindtap="confirmText">确认放置</view>
+    </view>
+    <view class="text-tips">
+      <text class="tips-text">{{activeText ? '拖动文字调整位置，点击确认放置' : '点击图片放置文字'}}</text>
+    </view>
+  </view>
+
+  <view class="panel eraser-panel" wx:if="{{currentTool === 'eraser'}}">
+    <view class="eraser-panel-row">
+      <text class="panel-label">画笔大小</text>
+      <slider class="eraser-slider" min="5" max="50" value="{{eraserSize}}" activeColor="#667eea" block-size="20" bindchange="setEraserSize" />
+    </view>
+    <view class="eraser-panel-tips">
+      <text class="tips-text">涂抹水印区域，松手后自动修复</text>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="action-btn secondary {{canUndo ? '' : 'disabled'}}" bindtap="undo">
+      <text>撤回</text>
+    </view>
+    <view class="action-btn secondary" bindtap="resetImage">
+      <text>重置</text>
+    </view>
+    <view class="action-btn primary" bindtap="saveImage">
+      <text>保存</text>
+    </view>
+    <view class="action-btn share-btn" bindtap="shareImage">
+      <text>分享</text>
+    </view>
+  </view>
+</view>
